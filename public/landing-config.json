@@ -15,10 +15,10 @@
   "early_access": {
     "headline": "Join vFarm Early Access",
     "body": "Most home growing setups end up as dust-collector science projects: fiddly, needy, then abandoned. vFarm is being built as a grab-and-go appliance instead, a cabinet you use rather than a hobby you maintain. It is in Stage 1 design and testing now. Join to get build-progress updates and a say in crop and feature priorities.",
-    "qualifier": "This is an expression of interest—not a purchase, paid subscription, hardware reservation, delivery commitment, or SLA.",
+    "qualifier": "This is an expression of interest, not a purchase, paid subscription, hardware reservation, delivery commitment, or SLA.",
     "cta_label": "Join Early Access",
     "success_message": "You're on the list. We'll send build updates as the flagship comes together.",
-    "error_message": "That didn't go through. Try again, or email hello@bhanetwork.org."
+    "error_message": "That didn't go through. Try again, or email support@bhanetwork.org."
   },
   "supporting_claims": [
     "vFarm is being developed as a monitored growing system.",
