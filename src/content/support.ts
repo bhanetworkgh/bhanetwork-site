@@ -4,7 +4,7 @@
  * cannot do, and how to reach a person.
  *
  * Keep it true to what runs. Genie's limits here are the limits in its own
- * instructions (ElevenLabs agent "BHA Customer Service Twin"); change both
+ * instructions (ElevenLabs agent "vFarm Assist"); change both
  * together. The text-message lines reuse the fixed wording on /terms and in
  * the footer, which the Twilio A2P campaign reads: do not reword them here.
  * WhatsApp is not listed until it is live.
