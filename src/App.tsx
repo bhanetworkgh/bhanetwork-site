@@ -6,6 +6,8 @@ import { Privacy } from './pages/Privacy';
 import { Login } from './pages/Login';
 import { Terms } from './pages/Terms';
 import { Support } from './pages/Support';
+import { HelpPage } from './pages/HelpPage';
+import { HELP_PAGES } from './content/help';
 import { NotFound } from './pages/NotFound';
 
 /** Every route renders inside the same layout, so navigation swaps only the page. */
@@ -62,6 +64,18 @@ export function App() {
           </Layout>
         }
       />
+      {/* The pilot help pages, the same text vFarm Assist answers from. */}
+      {HELP_PAGES.map((p) => (
+        <Route
+          key={p.slug}
+          path={`/support/${p.slug}`}
+          element={
+            <Layout>
+              <HelpPage slug={p.slug} />
+            </Layout>
+          }
+        />
+      ))}
       <Route
         path="*"
         element={

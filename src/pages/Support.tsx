@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { support, SUPPORT_EMAIL } from '../content/support';
+import { HELP_PAGES } from '../content/help';
 
 /**
  * /support: how a customer reaches us, what Genie can and cannot do, and how
@@ -118,6 +119,14 @@ export function Support() {
             {s.more.vfarm.label}
           </Link>
         </li>
+        {HELP_PAGES.map((p) => (
+          <li key={p.slug}>
+            {s.more.pilotLabel}{' '}
+            <Link className="link" to={`/support/${p.slug}`}>
+              {p.title}
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

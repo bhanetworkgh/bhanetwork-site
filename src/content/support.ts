@@ -19,7 +19,7 @@ export const SUPPORT_EMAIL = 'support@bhanetwork.org';
 export const support = {
   eyebrow: 'Support',
   heading: 'How to reach us',
-  updated: 'Last updated 8 November 2026',
+  updated: 'Last updated 30 November 2026',
   intro:
     'Questions about vFarm or Bays Horizon Network? Call, email or text us. Here is what each one does and what happens next.',
 
@@ -108,5 +108,7 @@ export const support = {
     heading: 'More answers',
     faq: { to: '/#faq', label: 'Common questions about vFarm' },
     vfarm: { to: '/vfarm', label: 'What vFarm is and how Early Access works' },
+    /* The pilot help pages (30 Nov 2026), from src/content/help.ts. */
+    pilotLabel: 'For vFarm pilot operators:',
   },
 };

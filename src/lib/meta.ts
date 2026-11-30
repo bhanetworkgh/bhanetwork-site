@@ -1,5 +1,6 @@
 import type { LandingConfig } from '../types/landing';
 import { meta as copy, OG_IMAGE, ORGANIZATION, SITE_NAME, SITE_URL } from '../content/site';
+import { HELP_PAGES } from '../content/help';
 
 /**
  * Each route's <head>: title, description, canonical, Open Graph and Twitter.
@@ -17,7 +18,15 @@ export interface PageMeta {
   noindex?: boolean;
 }
 
-export const ROUTES = ['/', '/vfarm', '/login', '/privacy', '/terms', '/support'] as const;
+export const ROUTES: readonly string[] = [
+  '/',
+  '/vfarm',
+  '/login',
+  '/privacy',
+  '/terms',
+  '/support',
+  ...HELP_PAGES.map((p) => `/support/${p.slug}`),
+];
 
 export function metaFor(path: string, config: LandingConfig | null): PageMeta {
   /* The link-preview image: the brand card (og-v4, 1 Nov 2026), which carries
@@ -44,8 +53,11 @@ export function metaFor(path: string, config: LandingConfig | null): PageMeta {
         description: config?.early_access.body.trim() ?? '',
       };
     }
-    default:
+    default: {
+      const help = HELP_PAGES.find((p) => path === `/support/${p.slug}`);
+      if (help) return { ...base, title: `${help.title} | ${SITE_NAME}`, description: help.description };
       return { ...base, ...copy.notFound, noindex: true };
+    }
   }
 }
 
