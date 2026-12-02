@@ -1,5 +1,5 @@
 {
-  "page_contract_version": "VFARM_LANDING_CONFIG_FUNNEL_v0.1",
+  "page_contract_version": "VFARM_LANDING_CONFIG_FUNNEL_v0.2_NZPQ",
   "mechanics_contract_version": "v0.2.2",
   "claim_state": "interest_only_live",
   "interest_url": "https://docs.google.com/forms/d/e/1FAIpQLSfQkBm4lz4UuyL0TnbuJ7iUeE4PmWfDlfTLrKkDd23WL7gtnQ/viewform?usp=header",
@@ -14,11 +14,11 @@
   },
   "early_access": {
     "headline": "Join vFarm Early Access",
-    "body": "Most home growing setups end up as dust-collector science projects: fiddly, needy, then abandoned. vFarm is being built as a grab-and-go appliance instead, a cabinet you use rather than a hobby you maintain. It is in Stage 1 design and testing now. Join to get build-progress updates and a say in crop and feature priorities.",
-    "qualifier": "This is an expression of interest, not a purchase, paid subscription, hardware reservation, delivery commitment, or SLA.",
+    "body": "Most home growing setups end up as dust-collector science projects: fiddly, needy, then abandoned. vFarm is being built as a grab-and-go appliance instead, a cabinet you use rather than a hobby you maintain. It is in Stage 1 design and testing now. Early Access interest only: preliminary planning only, not quotes or commitments. No paid offer is currently approved for public use. Join to get build updates and a say in crop and feature priorities.",
+    "qualifier": "Early Access interest only. No paid offer is currently approved for public use.",
     "cta_label": "Join Early Access",
-    "success_message": "You're on the list. We'll send build updates as the flagship comes together.",
-    "error_message": "That didn't go through. Try again, or email support@bhanetwork.org."
+    "success_message": "Thank you, we have your interest. We will reach out as we get closer to running and offering Stage 1 greens pilots. This is not a quote or commitment.",
+    "error_message": "That didn't go through. Your answers are still here: try again, or email support@bhanetwork.org."
   },
   "supporting_claims": [
     "vFarm is being developed as a monitored growing system.",
