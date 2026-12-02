@@ -129,6 +129,8 @@ export type IntakePayload = {
   page: string;
   /** Every utm_* query parameter, as-is. Empty when the URL had none. */
   utm: Record<string, string>;
+  /** The referring site's host and the first page opened, as the browser reported them. Never a campaign. */
+  arrival: Record<string, string>;
   /** The honeypot, sent as-is. A person never fills it; the webhook decides what a filled one means. */
   hp: string;
 };

@@ -149,6 +149,8 @@ export interface Envelope {
   page: string;
   /** Every utm_* parameter the visitor arrived with (src/lib/attribution.ts). */
   utm: Record<string, string>;
+  /** Where the visitor arrived from, as the browser reported it (src/lib/attribution.ts arrival()). Never a campaign. */
+  arrival: Record<string, string>;
   /** The honeypot, sent as-is. The webhook decides what a filled one means. */
   hp: string;
 }
@@ -160,6 +162,7 @@ export function buildIntakePayload(answers: Answers, envelope: Envelope) {
     source_campaign: envelope.source_campaign,
     page: envelope.page,
     utm: { ...envelope.utm },
+    arrival: { ...envelope.arrival },
     hp: envelope.hp,
   };
 }

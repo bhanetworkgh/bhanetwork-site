@@ -100,7 +100,7 @@ export const lanes = {
     'Monitoring Twin',
     'Research Twin',
     'North Star',
-    'Customer Service Twin',
+    'vFarm Assist',
     'Genie',
     'Media Twin',
     'Engine dashboard',

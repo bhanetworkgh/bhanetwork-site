@@ -4,7 +4,7 @@
  * cannot do, and how to reach a person.
  *
  * Keep it true to what runs. Genie's limits here are the limits in its own
- * instructions (ElevenLabs agent "BHA Customer Service Twin"); change both
+ * instructions (ElevenLabs agent "vFarm Assist"); change both
  * together. The text-message lines reuse the fixed wording on /terms and in
  * the footer, which the Twilio A2P campaign reads: do not reword them here.
  * WhatsApp is not listed until it is live.
@@ -19,7 +19,7 @@ export const SUPPORT_EMAIL = 'support@bhanetwork.org';
 export const support = {
   eyebrow: 'Support',
   heading: 'How to reach us',
-  updated: 'Last updated 8 November 2026',
+  updated: 'Last updated 30 November 2026',
   intro:
     'Questions about vFarm or Bays Horizon Network? Call, email or text us. Here is what each one does and what happens next.',
 
@@ -108,5 +108,7 @@ export const support = {
     heading: 'More answers',
     faq: { to: '/#faq', label: 'Common questions about vFarm' },
     vfarm: { to: '/vfarm', label: 'What vFarm is and how Early Access works' },
+    /* The pilot help pages (30 Nov 2026), from src/content/help.ts. */
+    pilotLabel: 'For vFarm pilot operators:',
   },
 };

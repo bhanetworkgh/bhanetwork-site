@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CtaMode, IntakePayload, LandingConfig } from '../types/landing';
-import { readUtm } from '../lib/attribution';
+import { arrival, readUtm } from '../lib/attribution';
 import {
   buildIntakePayload,
   emptyAnswers,
@@ -216,6 +216,8 @@ export function EarlyAccessForm({ config, ctaMode }: { config: LandingConfig; ct
       source_campaign: config.source_campaign,
       page: window.location.pathname,
       utm,
+      /* What the browser reported when the visitor first landed; never a campaign. */
+      arrival: arrival(),
       hp: trap,
     });
 

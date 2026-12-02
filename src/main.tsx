@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './styles/app.css';
 import { App } from './App';
 import { LandingProvider, landingStateFrom } from './config/landingConfig';
+import { captureArrival } from './lib/attribution';
 
 /*
  * Every route's HTML is pre-rendered at build time with landing-config
@@ -16,6 +17,9 @@ import { LandingProvider, landingStateFrom } from './config/landingConfig';
  * renders, so there is no flash of the 404 page.
  */
 if (/^\/team(\/|$)/.test(window.location.pathname)) window.location.replace('/#team');
+
+/* Where this visitor arrived from, read once before anything renders (src/lib/attribution.ts). */
+captureArrival();
 
 const root = document.getElementById('root')!;
 const app = (raw: unknown) => (

@@ -13,7 +13,7 @@ export const team = {
     { slug: 'jason-bays', name: 'Jason Bays', role: 'Founder & Principal' },
     { slug: 'destiny-arupi', name: 'Destiny Arupi', role: 'Engine Steward' },
     { slug: 'jeganathan', name: 'Jeganathan', role: 'Senior Architect, vFarm' },
-    { slug: 'ahad', name: 'Ahad', role: 'Advanced Builder, Customer Service Twin' },
+    { slug: 'ahad', name: 'Ahad', role: 'Advanced Builder, vFarm Assist' },
     { slug: 'hardik-bhatt', name: 'Hardik Bhatt', role: 'AI Systems Builder, Media Twin' },
     { slug: 'kavin-g-n', name: 'Kavin G N', role: 'Advanced Builder, vFarm Vision & IoT' },
   ],

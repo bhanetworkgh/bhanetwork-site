@@ -23,7 +23,7 @@ export const privacy = {
       heading: 'What the form collects',
       body: 'The answers you give to these questions, required ones marked:',
       extra:
-        'Alongside your answers the form sends three things about the visit itself: the campaign the page belongs to, the page address you sent it from, and any utm_ tags that were in the link you followed (these say which post or email a link came from). The form sets no cookies and reads nothing else from your device.',
+        'Alongside your answers the form sends four things about the visit itself: the campaign the page belongs to, the page address you sent it from, any utm_ tags that were in the link you followed (these say which post or email a link came from), and the name of the website that sent you here with the first page of ours you opened, as your browser reports them (just the site name, such as google.com, never the page you were on there). The form sets no cookies and reads nothing else from your device.',
     },
     phone: {
       heading: 'Phone numbers and text messages',

@@ -33,6 +33,7 @@ const envelope = {
   source_campaign: 'vfarm_flagship_1031',
   page: '/vfarm',
   utm: { utm_source: 'linkedin', utm_campaign: 'nzpq' },
+  arrival: { referrer_host: 'www.linkedin.com', referrer_kind: 'external', landing: '/vfarm' },
   hp: '',
 };
 
@@ -58,13 +59,14 @@ test("the lane question reads exactly Jason's approved label", () => {
 
 test('payload: four answers plus the envelope, nothing else', () => {
   const body = buildIntakePayload(filled(), envelope);
-  assert.deepEqual(Object.keys(body).sort(), ['email', 'full_name', 'goal', 'hp', 'lane', 'page', 'source_campaign', 'utm']);
+  assert.deepEqual(Object.keys(body).sort(), ['arrival', 'email', 'full_name', 'goal', 'hp', 'lane', 'page', 'source_campaign', 'utm']);
   assert.equal(body.full_name, 'Ama Mensah');
   assert.equal(body.email, 'ama.mensah@example.org');
   assert.equal(body.lane, 'Household');
   assert.equal(body.goal, 'Year-round greens for the family.');
   assert.equal(body.source_campaign, 'vfarm_flagship_1031');
   assert.equal(body.page, '/vfarm');
+  assert.deepEqual(body.arrival, { referrer_host: 'www.linkedin.com', referrer_kind: 'external', landing: '/vfarm' });
   /* None of the retired Form A keys travel any more. */
   for (const gone of ['organization_name', 'describes_you', 'city', 'budget_readiness', 'reservation_openness']) {
     assert.ok(!(gone in body), `${gone} is not sent`);
@@ -134,12 +136,16 @@ const ea = config.early_access;
 const vfarmLabels = readFileSync(new URL('../src/content/vfarm.ts', import.meta.url), 'utf8');
 const faq = readFileSync(new URL('../src/content/faq.ts', import.meta.url), 'utf8');
 
+/* Jason approved this wording word for word on 1 Dec 2026 (#bha-media-twin 1796150685.546319). */
 test('copy: the approved interest-only lines are present (DOC-VFARM-COMMERCIAL-001 / NZPQ)', () => {
-  assert.match(ea.body, /Early Access interest only\./);
-  assert.match(ea.body, /Preliminary planning only/);
+  assert.match(ea.body, /dust-collector science projects/);
+  assert.match(ea.body, /grab-and-go appliance/);
+  assert.match(ea.body, /It is in Stage 1 design and testing now\./);
+  assert.match(ea.body, /Early Access interest only: preliminary planning only, not quotes or commitments\./);
+  assert.match(ea.body, /No paid offer is currently approved for public use\./);
   assert.match(ea.qualifier, /No paid offer is currently approved for public use\./);
-  assert.match(ea.success_message, /No paid offer is currently approved for public use|no paid offer is currently approved for public use/);
-  assert.match(ea.success_message, /first we contact/);
+  assert.match(ea.success_message, /reach out as we get closer to running and offering Stage 1 greens pilots/);
+  assert.match(ea.success_message, /not a quote or commitment/);
 });
 
 test('copy: the specific retired claims are gone from the /vfarm copy', () => {
