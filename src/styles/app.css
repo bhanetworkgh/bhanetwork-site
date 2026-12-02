@@ -2984,16 +2984,16 @@ a.footer-social-pill:hover {
   justify-content: center;
   width: 56px;
   height: 56px;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--forest);
-  color: var(--on-forest);
-  box-shadow: 0 10px 30px rgba(20, 33, 19, 0.28);
+  background: var(--card);
+  color: var(--forest);
+  box-shadow: 0 10px 30px rgba(20, 33, 19, 0.32);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .assist-toggle:hover {
-  background: var(--forest-raised);
+  background: var(--paper);
 }
 .assist-toggle:focus-visible,
 .assist-close:focus-visible,
