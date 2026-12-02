@@ -7,26 +7,25 @@
  * Early Access interest only. Nothing here sets or implies a price, a
  * reservation, a subscription or available deployment.
  *
- * The answers still travel the existing path: JSON to the n8n intake webhook
- * named in the config (`vFarm Early Access — Website Intake`), which submits
- * them into Hardik's Google Form A by question text, then Hardik's tracker
- * carries the response to the dashboard. The keys below are that webhook's
- * contract:
+ * Where the answers go (2 Dec 2026, Destiny, PR #4 merged as 4133152): Google
+ * Form A is retired. The form posts JSON to the n8n intake webhook named in the
+ * config (`vFarm Early Access — Website Intake`), which writes the lead straight
+ * to the BHA Engine Dashboard (source_surface "website"); the dashboard then
+ * sends the alert, the confirmation email and starts the buyer flow. The keys
+ * below keep Form A's question text, which the dashboard stores answers under:
  *
- *   full_name  → Form A "Full name"                                   (entry.50840312)
- *   email      → Form A "Email address"                               (entry.2104531410)
- *   lane       → Form A "Early Access lane"  NOT ON FORM A YET         (entry: null)
- *   goal       → Form A "What would you like vFarm to help you accomplish?" (entry.1682579475)
+ *   full_name  → "Full name"
+ *   email      → "Email address"
+ *   lane       → "Early Access lane"
+ *   goal       → "What would you like vFarm to help you accomplish?"
  *
- * The other nineteen Form A questions are no longer asked here. They stay on
- * Form A, made optional there, so old responses keep their meaning.
+ * The `entry` numbers are Form A's old entry ids, kept for history only.
  *
- * RELEASE ORDER (see docs/form-a-entry-ids.md): this form must not go live
- * until (1) Form A has the "Early Access lane" question and the other
- * questions are optional, and (2) the intake workflow's "Check The Signup" no
- * longer requires organization_name and maps `lane`. Released before that,
- * every signup is answered 400 by the webhook, and the form shows its error
- * message rather than a false success.
+ * LIVE: this form is live on bhanetwork.org/vfarm since 2 Dec 2026, with the
+ * wording Jason approved on 19, 21 Nov and 1 Dec (#bha-coordination
+ * 1794534519.981039, #bha-media-twin 1796150685.546319). The old release-order
+ * gate (Form A lane question, Website Intake mapping) was closed by retiring
+ * Form A and fixing the intake; team test lead VFBUYER-WEB-GBHXC4 passed.
  */
 
 export type QuestionType = 'short' | 'email' | 'paragraph' | 'radio' | 'checkbox' | 'scale';
