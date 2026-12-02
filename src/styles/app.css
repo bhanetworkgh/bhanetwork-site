@@ -2962,3 +2962,202 @@ a.footer-social-pill:hover {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   vFarm Assist chat bubble (LOOP-1795839650486-SITF, 2 Dec 2026). Bottom right
+   on every page; the panel answers from CST's fixed texts only.
+   --------------------------------------------------------------------------- */
+
+.assist {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.assist-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--on-forest);
+  box-shadow: 0 10px 30px rgba(20, 33, 19, 0.28);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.assist-toggle:hover {
+  background: var(--forest-raised);
+}
+.assist-toggle:focus-visible,
+.assist-close:focus-visible,
+.assist-chip:focus-visible,
+.assist-send:focus-visible,
+.assist-links a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.assist-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 40px));
+  max-height: min(560px, calc(100vh - 120px));
+  border: 1px solid var(--line);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(20, 33, 19, 0.22);
+  overflow: hidden;
+}
+.assist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.assist-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+.assist-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.assist-close:hover {
+  background: var(--glass);
+}
+.assist-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.assist-msg {
+  max-width: 88%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-inner);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.assist-msg p {
+  margin: 0;
+}
+.assist-msg-in {
+  align-self: flex-start;
+  background: var(--tile);
+}
+.assist-msg-out {
+  align-self: flex-end;
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.assist-typing {
+  color: var(--moss);
+}
+.assist-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.assist-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.assist-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.assist-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.assist-chip:hover {
+  background: var(--tile);
+}
+.assist-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 6px;
+  border-top: 1px solid var(--line);
+}
+.assist-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.assist-input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.assist-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--butter);
+  color: var(--gold-on);
+  cursor: pointer;
+}
+.assist-send:disabled,
+.assist-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.assist-note {
+  margin: 0;
+  padding: 0 16px 12px;
+  color: var(--moss);
+  font-size: 12px;
+}
+@media (max-width: 599px) {
+  .assist {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assist-toggle {
+    transition: none;
+  }
+}

@@ -4,6 +4,7 @@ import { useLanding } from '../config/landingConfig';
 import { applyMeta, metaFor } from '../lib/meta';
 import { Nav } from './Nav';
 import { Footer } from './Footer';
+import { AssistBubble } from './AssistBubble';
 import { useScrollMotion } from '../lib/motion';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,6 +71,7 @@ export function Layout({
         {children}
       </main>
       <Footer />
+      <AssistBubble />
     </div>
   );
 }
