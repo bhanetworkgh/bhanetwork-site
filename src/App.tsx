@@ -6,6 +6,7 @@ import { Privacy } from './pages/Privacy';
 import { Login } from './pages/Login';
 import { Terms } from './pages/Terms';
 import { Support } from './pages/Support';
+import { JoinAssist } from './pages/JoinAssist';
 import { HelpPage } from './pages/HelpPage';
 import { HELP_PAGES } from './content/help';
 import { NotFound } from './pages/NotFound';
@@ -27,6 +28,15 @@ export function App() {
         element={
           <Layout>
             <VFarm />
+          </Layout>
+        }
+      />
+      {/* Join vFarm Assist: the four-field consent form (Y5RK, Option A). */}
+      <Route
+        path="/vfarm/assist"
+        element={
+          <Layout>
+            <JoinAssist />
           </Layout>
         }
       />

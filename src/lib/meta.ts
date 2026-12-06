@@ -21,6 +21,7 @@ export interface PageMeta {
 export const ROUTES: readonly string[] = [
   '/',
   '/vfarm',
+  '/vfarm/assist',
   '/login',
   '/privacy',
   '/terms',
@@ -45,6 +46,8 @@ export function metaFor(path: string, config: LandingConfig | null): PageMeta {
       return { ...base, ...copy.terms };
     case '/support':
       return { ...base, ...copy.support };
+    case '/vfarm/assist':
+      return { ...base, ...copy.joinAssist };
     case '/vfarm': {
       const headline = config?.early_access.headline.trim();
       return {

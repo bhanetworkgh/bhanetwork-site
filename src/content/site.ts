@@ -128,6 +128,11 @@ export const meta = {
     description:
       'Terms for Bays Horizon SMS Customer Care: what the text-message program is, message frequency, cost, how to opt out and how to get help.',
   },
+  joinAssist: {
+    title: 'Join vFarm Assist | Bays Horizon Network',
+    description:
+      'Join vFarm Assist, our automated assistant for vFarm owners, to get updates and support about your vFarm by text, WhatsApp and email.',
+  },
   support: {
     title: 'Support | Bays Horizon Network',
     description:
