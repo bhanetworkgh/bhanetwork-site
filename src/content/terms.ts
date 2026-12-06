@@ -21,6 +21,10 @@
  * its own consent step (LOOP-1791321965741-SBAU), add it here AND to the
  * campaign's Message Flow in the same change.
  *
+ * 6 Dec 2026: "How you join" now names the website join form first
+ * (LOOP-1791459122998-Y5RK, Option A, Jason 5 Dec 2026), with the checkbox
+ * label quoted exactly as the form shows it (LOOP-1796146945489-5WD1).
+ *
  * 17 Oct 2026: "Payments" added for Stripe account activation. It sits after
  * the program sections and changes none of the four fixed lines.
  */
@@ -28,7 +32,7 @@
 export const terms = {
   heading: 'Terms and Conditions',
   program: 'Bays Horizon SMS Customer Care',
-  updated: 'Last updated 28 October 2026',
+  updated: 'Last updated 6 December 2026',
   intro:
     'These terms cover Bays Horizon SMS Customer Care, the text-message customer care program run by Bays Horizon Network for our advisory and automation products, including the Customer Service Twin and vFarm monitoring.',
   sections: {
@@ -38,7 +42,7 @@ export const terms = {
     },
     consent: {
       heading: 'How you join',
-      body: 'You join by texting START to (971) 588-5823, our customer care number, or by texting that number with a question. After you text START we send one message confirming you have joined, with how often we message, that message and data rates may apply, and how to opt out. Today we only text people who have texted this number first. Agreeing to receive text messages is not a condition of buying anything from us.',
+      body: 'You join in one of two ways. On our website, fill in the Join vFarm Assist form at bhanetwork.org/vfarm/assist: you give your name, email and mobile number and tick the box that reads "I agree to receive updates and support about my vFarm by SMS, WhatsApp, and email." Or text START to (971) 588-5823, our customer care number, or text that number with a question. After you text START we send one message confirming you have joined, with how often we message, that message and data rates may apply, and how to opt out. Agreeing to receive text messages is not a condition of buying anything from us.',
     },
     frequency: {
       heading: 'How often we message',
