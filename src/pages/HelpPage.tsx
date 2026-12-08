@@ -77,7 +77,7 @@ function links(text: string, key: string): ReactNode[] {
 }
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/).flatMap((part, i) =>
+  return text.split(/(\*\*[^*]+\*\*)/).flatMap((part, i): ReactNode[] =>
     part.startsWith('**') && part.endsWith('**') ? [<strong key={i}>{part.slice(2, -2)}</strong>] : links(part, String(i)),
   );
 }
