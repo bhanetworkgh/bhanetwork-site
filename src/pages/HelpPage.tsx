@@ -63,9 +63,22 @@ function parse(body: string): Block[] {
   return out;
 }
 
+/** A bare https address in the body becomes a link; the text itself is unchanged, so it still matches the library. */
+function links(text: string, key: string): ReactNode[] {
+  return text.split(/(https:\/\/[^\s)]+)/).map((part, i) =>
+    part.startsWith('https://') ? (
+      <a key={`${key}-${i}`} className="link" href={part} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
+  return text.split(/(\*\*[^*]+\*\*)/).flatMap((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? [<strong key={i}>{part.slice(2, -2)}</strong>] : links(part, String(i)),
   );
 }
 
