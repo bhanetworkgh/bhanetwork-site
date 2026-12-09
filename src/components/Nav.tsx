@@ -44,7 +44,7 @@ function useScrollSpy(active: boolean): Spy {
 
 /**
  * The sticky nav: wordmark left; Home · vFarm · FAQ · Support in the middle;
- * the gold Get started (the way to the owner sign-in) right. FAQ is a
+ * the gold Get started (the way to vFarm sign-up) right. FAQ is a
  * section of Home: from any page they switch to Home without a reload and
  * scroll to the section. On a phone the links and the gold button fold into
  * a menu that closes after a tap. The bar is forest on every page.
@@ -115,13 +115,9 @@ export function Nav() {
           {nav.links.map((l) => link(l, 'nav-link'))}
         </nav>
         <div className="nav-actions">
-          <Link
-            to={nav.getStarted.to}
-            className="btn btn-gold btn-sm nav-cta"
-            onClick={(e) => onNavClick(e, nav.getStarted.to)}
-          >
+          <a href={nav.getStarted.to} className="btn btn-gold btn-sm nav-cta">
             {nav.getStarted.label}
-          </Link>
+          </a>
           <button
             type="button"
             className="icon-btn nav-menu-btn"
@@ -151,9 +147,9 @@ export function Nav() {
         >
           {nav.cta.label}
         </Link>
-        <Link to={nav.getStarted.to} className="btn btn-ghost-dark btn-lg nav-menu-cta" onClick={() => setOpen(false)}>
+        <a href={nav.getStarted.to} className="btn btn-ghost-dark btn-lg nav-menu-cta">
           {nav.getStarted.label}
-        </Link>
+        </a>
       </nav>
     </header>
   );

@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom';
-import { login } from '../content/site';
-import { Icon } from '../components/Icon';
+import { useEffect } from 'react';
+import { VFARM_SIGN_IN, login } from '../content/site';
 
 /**
- * Where vFarm owners will sign in. There are no owner accounts yet, so this
- * page has no form: a sign-in box that cannot sign anyone in would be a fake.
- * It says what the account will be and sends people to Early Access.
+ * vFarm accounts are open (9 Dec 2026): sign-in lives in the vFarm app.
+ * This page only sends people there, so old /login links keep working.
  */
 export function Login() {
+  useEffect(() => {
+    window.location.replace(VFARM_SIGN_IN);
+  }, []);
+
   return (
     <section className="hero-wrap">
       <div className="hero hero-login">
@@ -16,33 +18,9 @@ export function Login() {
           <div>
             <p className="pill-label on-dark">{login.eyebrow}</p>
             <h1 className="display display-accent login-title">{login.heading}</h1>
-            <p className="lead on-dark">{login.body}</p>
-            <div className="btn-row">
-              <Link to={login.primary.to} className="btn btn-gold btn-lg">
-                <span className="btn-dot" aria-hidden="true" />
-                {login.primary.label}
-              </Link>
-              <Link to={login.secondary.to} className="btn btn-ghost btn-lg">
-                {login.secondary.label}
-              </Link>
-            </div>
-          </div>
-          <div className="login-card">
-            <span className="login-status">
-              <span className="login-status-dot" aria-hidden="true" />
-              {login.status}
-            </span>
-            <ul className="login-points">
-              {login.points.map((p) => (
-                <li key={p}>
-                  <span className="login-point-icon">
-                    <Icon name="check" size={16} />
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <p className="login-note">{login.note}</p>
+            <p className="lead on-dark">
+              {login.status}. If nothing happens, <a href={VFARM_SIGN_IN}>open vFarm sign-in</a>.
+            </p>
           </div>
         </div>
       </div>

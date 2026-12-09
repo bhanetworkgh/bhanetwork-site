@@ -33,8 +33,8 @@ export const nav = {
     { id: 'support', to: '/support', label: 'Support' },
   ],
   cta: { to: '/vfarm#signup', label: 'Join vFarm early access' },
-  /* The way into the vFarm owner dashboard. Accounts are not open yet; /login says so. */
-  getStarted: { to: '/login', label: 'Get started' },
+  /* The way into vFarm: the sign-up page in the vFarm app (open from 9 Dec 2026). */
+  getStarted: { to: 'https://vfarm.bhanetwork.org/app/signup', label: 'Get started' },
   menuLabel: 'Menu',
   closeMenuLabel: 'Close menu',
 };
@@ -157,12 +157,15 @@ export const countdown = {
   daysToGo: (n: number) => `${n} ${n === 1 ? 'day' : 'days'} to go`,
 };
 
-/** /login: where vFarm owners will sign in. Nobody can yet, and the page says so. */
+/** The vFarm app's own sign-in; /login on this site sends people there. */
+export const VFARM_SIGN_IN = 'https://vfarm.bhanetwork.org/app/login';
+
+/** /login: kept only for its text while it sends people to the vFarm app. */
 export const login = {
   eyebrow: 'vFarm owners',
   heading: 'Sign in to your vFarm.',
   body: 'Owner accounts open when the first vFarm farms are installed. You will sign in here to see your farm: its crops, its sensors, its history and what the engine has learned from it.',
-  status: 'Not open yet',
+  status: 'Taking you to vFarm',
   points: [
     'One account per farm, scoped to your own farm only.',
     'Live readings and alerts from your farm, as the monitoring records them.',
