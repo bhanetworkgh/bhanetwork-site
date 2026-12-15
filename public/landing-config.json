@@ -2,7 +2,7 @@
   "page_contract_version": "VFARM_LANDING_CONFIG_FUNNEL_v0.2_NZPQ",
   "mechanics_contract_version": "v0.2.2",
   "claim_state": "interest_only_live",
-  "interest_url": "https://docs.google.com/forms/d/e/1FAIpQLSfQkBm4lz4UuyL0TnbuJ7iUeE4PmWfDlfTLrKkDd23WL7gtnQ/viewform?usp=header",
+  "interest_url": "https://bhanetwork.org/vfarm#signup",
   "paid_subscription_url": null,
   "source_campaign": "vfarm_flagship_1031",
   "early_access_endpoint": "https://bayshorizonnetwork.app.n8n.cloud/webhook/vfarm-website-intake",

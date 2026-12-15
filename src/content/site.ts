@@ -34,7 +34,8 @@ export const nav = {
   ],
   cta: { to: '/vfarm#signup', label: 'Join vFarm early access' },
   /* The way into vFarm: the sign-up page in the vFarm app (open from 9 Dec 2026). */
-  getStarted: { to: 'https://vfarm.bhanetwork.org/app/signup', label: 'Get started' },
+  /* The way into vFarm Early Access: the on-site form on /vfarm, which posts to the n8n intake (early_access_endpoint). Not the app sign-up (Jason, 15 Dec 2026). */
+  getStarted: { to: '/vfarm#signup', label: 'Get started' },
   menuLabel: 'Menu',
   closeMenuLabel: 'Close menu',
 };
