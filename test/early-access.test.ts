@@ -148,6 +148,16 @@ test('copy: the approved interest-only lines are present (DOC-VFARM-COMMERCIAL-0
   assert.match(ea.success_message, /not a quote or commitment/);
 });
 
+/* Jason's public posture, 23 Dec 2026 (#bha-media-twin 1798059590.178529). No numeric band until Stage 1 passes and the cost inputs are on record. */
+test('copy: appliance-class, price set after Stage 1 and the first US BOM, shape it with us', () => {
+  assert.match(ea.body, /vFarm is an appliance-class system, not a gadget\./);
+  assert.match(ea.body, /still validating costs and stability with real data/);
+  assert.match(ea.body, /pricing will be set after Stage 1 and the first US bill of materials are locked\./);
+  assert.match(ea.body, /Early Access is for households and partners who want to shape that with us\./);
+  assert.match(faq, /Pricing will be set after Stage 1 and the first US bill of materials are locked\./);
+  assert.doesNotMatch(faq, /[$€£₹]\s?\d/, 'no currency amount in the FAQ');
+});
+
 test('copy: the specific retired claims are gone from the /vfarm copy', () => {
   /* Targeted phrases, not a keyword ban: "subscription" may still appear in an approved negative. */
   const shipped = [JSON.stringify(config), vfarmLabels, faq].join('\n');
